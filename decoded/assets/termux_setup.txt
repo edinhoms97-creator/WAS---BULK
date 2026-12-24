@@ -1,0 +1,120 @@
+# WAS Bulk Mod — setup do worker Termux (bridge local 127.0.0.1:3000).
+# Cole este script no Termux (ou execute com: bash setup.sh).
+# Idempotente: pode rodar de novo para reiniciar o worker.
+
+set -u
+
+echo "[1/5] Verificando Node.js..."
+if ! command -v node >/dev/null 2>&1; then
+  echo "      Instalando nodejs..."
+  pkg install -y nodejs
+fi
+node --version
+
+echo "[2/5] Permitindo apps externos (allow-external-apps)..."
+mkdir -p ~/.termux ~/was-worker
+touch ~/.termux/termux.properties
+sed -i '/^[[:space:]]*allow-external-apps[[:space:]]*=/d' ~/.termux/termux.properties
+printf '\nallow-external-apps=true\n' >> ~/.termux/termux.properties
+termux-reload-settings
+grep -n "allow-external-apps" ~/.termux/termux.properties
+
+echo "[3/5] Gravando o worker..."
+cat > ~/was-worker/worker.js <<'WAS_WORKER_EOF'
+'use strict';
+const http = require('http');
+const { execFile } = require('child_process');
+const HOST = '127.0.0.1';
+const PORT = 3000;
+let paired = false;
+let sendCount = 0;
+let lastError = null;
+const startedAt = Date.now();
+function cors(res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+}
+function json(res, code, obj) {
+  cors(res);
+  res.writeHead(code, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify(obj));
+}
+function readBody(req) {
+  return new Promise((resolve) => {
+    let data = '';
+    req.on('data', (chunk) => { data += chunk; });
+    req.on('end', () => resolve(data));
+  });
+}
+function normalizePhone(raw) {
+  let p = String(raw == null ? '' : raw).replace(/[^\d]/g, '');
+  if (p.startsWith('00')) p = p.slice(2);
+  return p;
+}
+function fireWhatsApp(phone, text) {
+  const url = 'https://wa.me/' + phone + (text ? '?text=' + encodeURIComponent(text) : '');
+  return new Promise((resolve) => {
+    execFile('am', ['start', '-a', 'android.intent.action.VIEW', '-d', url], (err) => {
+      if (err) resolve({ ok: false, error: String((err && err.message) || err) });
+      else resolve({ ok: true, url });
+    });
+  });
+}
+const server = http.createServer(async (req, res) => {
+  try {
+    if (req.method === 'OPTIONS') { cors(res); res.writeHead(204); return res.end(); }
+    const url = new URL(req.url, 'http://127.0.0.1');
+    if (req.method === 'GET' && url.pathname === '/health') {
+      return json(res, 200, { ok: true, service: 'was-termux-worker', paired: paired, sends: sendCount, uptimeSec: Math.floor((Date.now() - startedAt) / 1000) });
+    }
+    if (req.method === 'GET' && url.pathname === '/status') {
+      return json(res, 200, { ok: true, paired: paired, sends: sendCount, lastError: lastError, uptimeSec: Math.floor((Date.now() - startedAt) / 1000) });
+    }
+    if (req.method === 'POST' && url.pathname === '/pair') {
+      if (paired) return json(res, 409, { ok: false, error: 'already_paired', message: 'Worker ja esta pareado. Reinicie o worker para parear novamente.' });
+      paired = true; sendCount = 0;
+      return json(res, 200, { ok: true, paired: true });
+    }
+    if (req.method === 'POST' && url.pathname === '/send') {
+      const raw = await readBody(req);
+      let body = {};
+      try { body = raw ? JSON.parse(raw) : {}; } catch (e) {
+        return json(res, 400, { ok: false, error: 'invalid_json', message: 'JSON invalido: ' + String(e.message || e) });
+      }
+      if (!paired) return json(res, 409, { ok: false, error: 'not_paired', message: 'Worker nao pareado. Toque em "Parear" no app antes de enviar.' });
+      const phone = normalizePhone(body.phone);
+      if (!/^\d{10,15}$/.test(phone)) return json(res, 400, { ok: false, error: 'invalid_phone', message: 'Numero invalido (10 a 15 digitos): ' + String(body.phone) });
+      if (body.media) return json(res, 501, { ok: false, error: 'media_not_supported', message: 'Envio de midia via Termux nao suportado (501). Use texto via Termux ou o modo local para imagens.' });
+      const text = String(body.text == null ? '' : body.text);
+      const r = await fireWhatsApp(phone, text);
+      if (!r.ok) { lastError = 'intent_failed: ' + r.error; return json(res, 500, { ok: false, error: 'intent_failed', message: 'Falha ao disparar o WhatsApp via intent: ' + r.error }); }
+      sendCount += 1;
+      return json(res, 200, { ok: true, phone: phone, text: text, intent: r.url, sends: sendCount });
+    }
+    return json(res, 404, { ok: false, error: 'not_found', message: 'Rota nao encontrada: ' + req.method + ' ' + url.pathname });
+  } catch (e) {
+    lastError = String((e && e.message) || e);
+    return json(res, 500, { ok: false, error: 'internal', message: 'Erro interno do worker: ' + lastError });
+  }
+});
+server.listen(PORT, HOST, () => { console.log('[was-worker] ouvindo em http://' + HOST + ':' + PORT); });
+WAS_WORKER_EOF
+echo "      worker gravado em ~/was-worker/worker.js"
+
+echo "[4/5] Reiniciando o worker..."
+pkill -f "was-worker/worker.js" 2>/dev/null || true
+sleep 1
+nohup node ~/was-worker/worker.js > ~/was-worker/worker.log 2>&1 &
+sleep 1
+
+echo "[5/5] Testando o worker..."
+if command -v curl >/dev/null 2>&1; then
+  curl -s http://127.0.0.1:3000/health; echo
+else
+  node -e "require('http').get('http://127.0.0.1:3000/health', r => { let d=''; r.on('data', c => d += c); r.on('end', () => console.log(d)); });"
+fi
+
+echo
+echo "Pronto! Volte ao WAS Bulk Mod e toque em [Testar conexao] e depois [Parear]."
+echo "Log do worker: ~/was-worker/worker.log"
