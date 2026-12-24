@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:background="@color/white"
+    android:padding="16.0dip">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:textSize="20.0sp"
+            android:textColor="@color/titleTextColor"
+            android:text="Conectar via Termux (sem janela flutuante)"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4.0dip" />
+
+        <TextView
+            android:textSize="13.0sp"
+            android:textColor="@color/subTextColor"
+            android:text="Cole o comando abaixo no Termux para subir o worker local (127.0.0.1:3000). Depois volte aqui e teste a conexao."
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10.0dip" />
+
+        <TextView
+            android:id="@+id/txtTermuxStatus"
+            android:textSize="14.0sp"
+            android:textColor="@color/titleTextColor"
+            android:text="Status: aguardando teste de conexao"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10.0dip" />
+
+        <TextView
+            android:id="@+id/txtTermuxCmd"
+            android:textSize="11.0sp"
+            android:textColor="@color/titleTextColor"
+            android:background="@color/modLogBg"
+            android:text="comando"
+            android:textIsSelectable="true"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:padding="10.0dip"
+            android:layout_marginBottom="10.0dip" />
+
+        <Button
+            android:id="@+id/btnCopyCmd"
+            android:text="Copiar comando"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8.0dip" />
+
+        <Button
+            android:id="@+id/btnOpenTermux"
+            android:text="Abrir Termux / iniciar worker"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8.0dip" />
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8.0dip">
+
+            <Button
+                android:id="@+id/btnTermuxPing"
+                android:text="Testar conexao"
+                android:layout_width="0.0dip"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0" />
+
+            <Button
+                android:id="@+id/btnTermuxPair"
+                android:text="Parear"
+                android:layout_width="0.0dip"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:layout_marginStart="8.0dip" />
+
+            <Button
+                android:id="@+id/btnTermuxStatus"
+                android:text="Status"
+                android:layout_width="0.0dip"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:layout_marginStart="8.0dip" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/edtTestPhone"
+            android:hint="Numero para teste (ex.: 5511999999999)"
+            android:inputType="phone"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8.0dip" />
+
+        <EditText
+            android:id="@+id/edtTestText"
+            android:hint="Mensagem de teste"
+            android:inputType="textMultiLine"
+            android:minLines="2"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8.0dip" />
+
+        <Button
+            android:id="@+id/btnTestSend"
+            android:text="Enviar teste via Termux"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8.0dip" />
+
+        <TextView
+            android:id="@+id/txtTermuxResult"
+            android:textSize="12.0sp"
+            android:textColor="@color/titleTextColor"
+            android:text="Resultado..."
+            android:textIsSelectable="true"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8.0dip" />
+
+        <Button
+            android:id="@+id/btnCopyError"
+            android:text="Copiar erro/resultado"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8.0dip" />
+
+        <LinearLayout
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:textSize="15.0sp"
+                android:textColor="@color/titleTextColor"
+                android:text="Enviar campanhas via Termux"
+                android:layout_width="0.0dip"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0" />
+
+            <Switch
+                android:id="@+id/switchTermuxMode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <TextView
+            android:textSize="12.0sp"
+            android:textColor="@color/subTextColor"
+            android:text="Se o worker estiver offline ou nao pareado, o app mostra o erro HTTP literal e volta ao modo local."
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8.0dip" />
+
+    </LinearLayout>
+</ScrollView>

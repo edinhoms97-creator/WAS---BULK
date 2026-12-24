@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------------------
+# Artefatos grandes / binarios: ficam fora do Git (ver README.md)
+# ---------------------------------------------------------------------------
+tools/
+build/
+dropbox/
+
+# Projeto apktool completo e pesado (373 MB): versionamos apenas o que o mod
+# realmente criou ou alterou (ver as excecoes no fim deste arquivo).
+decoded/*
+!decoded/AndroidManifest.xml
+!decoded/apktool.yml
+
+# --- recursos alterados pelo mod ---
+!decoded/res/
+decoded/res/*
+!decoded/res/values/
+decoded/res/values/*
+!decoded/res/values/colors.xml
+!decoded/res/values/ids.xml
+!decoded/res/values/strings.xml
+!decoded/res/values/public.xml
+!decoded/res/values-night/
+decoded/res/values-night/*
+!decoded/res/values-night/colors.xml
+!decoded/res/values-night/styles.xml
+!decoded/res/layout/
+decoded/res/layout/*
+!decoded/res/layout/activity_mod_settings.xml
+!decoded/res/layout/activity_termux_connect.xml
+!decoded/res/layout/notification_dark_view.xml
+!decoded/res/layout/notification_light_view.xml
+
+# --- smali: so as classes do mod e os arquivos do app que receberam hook ---
+!decoded/smali/
+decoded/smali/*
+!decoded/smali/bulksenderwa/
+decoded/smali/bulksenderwa/*
+!decoded/smali/bulksenderwa/marketingviawa/
+decoded/smali/bulksenderwa/marketingviawa/*
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/
+decoded/smali/bulksenderwa/marketingviawa/wabulksender/*
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/mod/
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/application/
+decoded/smali/bulksenderwa/marketingviawa/wabulksender/application/*
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/application/BaseApplication.smali
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/activities/
+decoded/smali/bulksenderwa/marketingviawa/wabulksender/activities/*
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/activities/MainActivity.smali
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/activities/SettingActivity.smali
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/activities/SendMessageScreen.smali
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/services/
+decoded/smali/bulksenderwa/marketingviawa/wabulksender/services/*
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/services/MsgSendService.smali
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/services/DialogsViews.smali
+!decoded/assets/
+decoded/assets/*
+!decoded/assets/termux_setup.txt

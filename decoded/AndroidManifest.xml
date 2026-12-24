@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.bulksender.mod.pro" platformBuildVersionCode="34" platformBuildVersionName="14">
+    <uses-permission android:name="com.android.vending.BILLING"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:maxSdkVersion="32" android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:maxSdkVersion="28" android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_CONTACTS"/>
+    <uses-permission android:name="android.permission.READ_CONTACTS"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND"/>
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS"/>
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
+            <category android:name="android.intent.category.DEFAULT"/>
+        </intent>
+        <package android:name="com.whatsapp"/>
+        <package android:name="com.whatsapp.w4b"/>
+        <package android:name="com.termux"/>
+        <package android:name="com.yowhatsapp"/>
+        <package android:name="com.fmwhatsapp"/>
+        <package android:name="com.gbwhatsapp3"/>
+        <package android:name="com.gbwhatsapp"/>
+        <intent>
+            <action android:name="android.intent.action.SEND"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:mimeType="*/*" android:scheme="*"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND"/>
+            <data android:mimeType="*/*"/>
+        </intent>
+        <intent>
+            <action android:name="com.android.vending.billing.InAppBillingService.BIND"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService"/>
+        </intent>
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService"/>
+        </intent>
+        <package android:name="com.miui.securitycenter"/>
+        <package android:name="com.miui.permcenter"/>
+        <package android:name="com.letv.android.letvsafe"/>
+        <package android:name="com.asus.mobilemanager"/>
+        <package android:name="com.huawei.systemmanager"/>
+        <package android:name="com.coloros.safecenter"/>
+        <package android:name="com.oppo.safe"/>
+        <package android:name="com.iqoo.secure"/>
+        <package android:name="com.vivo.permissionmanager"/>
+        <package android:name="com.evenwell.powersaving"/>
+        <package android:name="com.samsung.android"/>
+        <package android:name="com.oneplus"/>
+        <package android:name="com.android.settings"/>
+    </queries>
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE"/>
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS"/>
+    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"/>
+    <permission android:name="com.bulksender.mod.pro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+    <uses-permission android:name="com.bulksender.mod.pro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="false" android:fullBackupContent="@xml/backup_rules" android:hardwareAccelerated="true" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:largeHeap="true" android:name="bulksenderwa.marketingviawa.wabulksender.application.BaseApplication" android:networkSecurityConfig="@xml/network_security_config" android:requestLegacyExternalStorage="true" android:resizeableActivity="false" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="false" android:theme="@style/Theme.WhatsAppBulkSender" android:usesCleartextTraffic="true">
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.personlizeMessage.ui.PersonalizeScheduleNotifyActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.personlizeMessage.ui.PersonalizeMessageIntroActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.wpcallblaock.WpIntroActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.unsubscribeContacts.UnsubscribeIntroActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.unsubscribeContacts.UnSubscribeListActivity" android:screenOrientation="portrait"/>
+        <service android:exported="true" android:foregroundServiceType="" android:name="bulksenderwa.marketingviawa.wabulksender.services.NotificationDetectService" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" android:stopWithTask="false">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService"/>
+            </intent-filter>
+        </service>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.personlizeMessage.ui.PersonalizeCampaignNameActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.personlizeMessage.ui.PersonalizeCampaignContactListActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.personlizeMessage.ui.PersonalizeSendMessageScreen" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.personlizeMessage.ui.PersonalizeMessageDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.personlizeMessage.ui.PersonalizeSendingCompletedActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.personlizeMessage.ui.PersonalizeCampaignList" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.personlizeMessage.ui.PersonalizeCampaignEdit" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.wpcallblaock.WpCallBlockManagerActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.chatReportExtractor.ChatReportPreviewActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.chatReportExtractor.ChatReportInfoScreen" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.chatReportExtractor.ChatReportActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.statussaver.SavedStatusActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.statussaver.StatusDownloadActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.statussaver.StatusPermissionActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.BackupAndRestoreActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.RestoreBackupActivity" android:screenOrientation="portrait" android:theme="@style/Theme.BackupRestore"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.SigningActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.DriveBackupActivity" android:screenOrientation="portrait" android:theme="@style/Theme.BackupRestore"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.ActivityScreenBackUp" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="inappupdate.updateimmediate.updateflexible.InAppUpdate" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.PermissionScreenActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.WhatsappTypeSelectionActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.LanguageSelectionActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.groupsender.GroupSenderScheduleNotifyActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.ScheduleNotifyActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.GroupSenderTransparentActivity" android:screenOrientation="portrait" android:theme="@style/Theme.Transparent"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.ReportActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.GroupMessageDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.GroupMessageReportActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.PremiumSupportActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.groupsender.SubGroupListActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.groupsender.GroupCreatorActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.IntroActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.DisclaimerActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.FaqRepresentationActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.FAQActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.HowToUseActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.CampaignStatusActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.SuccessfullyCreatedCampaign" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.grabChatContacts.GrabChatContactsActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.groupsender.GroupMessageSender" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.groupsender.GroupSelectorActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.CreateQuickReplyTemplate" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.QuickReplyActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.RecentNumberActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.ActivePlanActivity" android:screenOrientation="portrait" android:theme="@style/PlanActive"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.SubscriptionPlanActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.MessageSendingCompletedActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.MessageSettingActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:excludeFromRecents="true" android:exported="false" android:launchMode="singleInstance" android:name="bulksenderwa.marketingviawa.wabulksender.activities.OverlayPermissionActivity" android:theme="@style/Theme.UserDialog"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.AllowAccessibilityService" android:screenOrientation="portrait"/>
+        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="@string/app_id"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.CustomCrashActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="true" android:name="bulksenderwa.marketingviawa.wabulksender.activities.SplashScreenActivity" android:screenOrientation="portrait" android:theme="@style/splashScreenTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.MessagePreviewActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.StopServiceActivity" android:theme="@style/Theme.Transparent"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.MessageDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.MessageReportActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.PrivacyPolicyActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.WhatsappToNonContactActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.CreateTemplateActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.ManageTemplateActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.EditCampaignActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustNothing"/>
+        <activity android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.GroupExtractorActivity" android:theme="@style/Theme.Transparent"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.CampaignContactListActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustNothing"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.CampaignNameActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustPan"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.CampaignListActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.SendMessageScreen" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.SettingActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.MainActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.activities.ActivityContactPicker" android:screenOrientation="portrait"/>
+        <service android:exported="false" android:label="@string/app_name" android:name="bulksenderwa.marketingviawa.wabulksender.services.WhatsappAccessibilityService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/whatsapp_service"/>
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService"/>
+            </intent-filter>
+        </service>
+        <service android:enabled="true" android:exported="false" android:foregroundServiceType="dataSync" android:name="bulksenderwa.marketingviawa.wabulksender.services.MsgSendService"/>
+        <service android:enabled="true" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.services.GroupSenderMessageService"/>
+        <provider android:authorities="com.bulksender.mod.pro.provider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
+        </provider>
+        <receiver android:enabled="true" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.receiver.PersonalizeCampaignServiceReceiver"/>
+        <receiver android:enabled="true" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.receiver.MyStartServiceReceiver"/>
+        <receiver android:enabled="true" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.receiver.GroupMessageSenderScheduleReceiver"/>
+        <receiver android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.receiver.MyScreenReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.SCREEN_OFF"/>
+                <action android:name="android.intent.action.SCREEN_ON"/>
+            </intent-filter>
+        </receiver>
+        <activity android:banner="@mipmap/ic_launcher" android:configChanges="uiMode" android:exported="true" android:icon="@mipmap/ic_launcher" android:logo="@mipmap/ic_launcher" android:name="bulksenderwa.marketingviawa.wabulksender.chatReportExtractor.ChatReportViewer" android:roundIcon="@mipmap/ic_launcher" android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="application/zip"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/*"/>
+            </intent-filter>
+        </activity>
+        <service android:enabled="true" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.services.PersonalizeMsgSendService"/>
+        <activity android:exported="false" android:label="" android:name="pub.devrel.easypermissions.AppSettingsDialogHolderActivity" android:theme="@style/EasyPermissions.Transparent"/>
+        <activity android:name="cat.ereza.customactivityoncrash.activity.DefaultErrorActivity" android:process=":error_activity"/>
+        <provider android:authorities="com.bulksender.mod.pro.customactivityoncrashinitprovider" android:exported="false" android:initOrder="101" android:name="cat.ereza.customactivityoncrash.provider.CaocInitProvider"/>
+        <meta-data android:name="com.google.android.play.billingclient.version" android:value="7.0.0"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize" android:exported="false" android:name="com.android.billingclient.api.ProxyBillingActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize" android:exported="false" android:name="com.android.billingclient.api.ProxyBillingActivityV2" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <activity android:excludeFromRecents="true" android:exported="false" android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <service android:exported="true" android:name="com.google.android.gms.auth.api.signin.RevocationBoundService" android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION" android:visibleToInstantApps="true"/>
+        <receiver android:exported="true" android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver" android:permission="com.google.android.c2dm.permission.SEND">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE"/>
+            </intent-filter>
+        </receiver>
+        <service android:directBootAware="true" android:exported="false" android:name="com.google.firebase.messaging.FirebaseMessagingService">
+            <intent-filter android:priority="-500">
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+        <service android:directBootAware="true" android:exported="false" android:name="com.google.firebase.components.ComponentDiscoveryService">
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.crashlytics.CrashlyticsRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.remoteconfig.RemoteConfigRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.sessions.FirebaseSessionsRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.abt.component.AbtRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+        </service>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" android:exported="false" android:name="com.google.android.gms.ads.AdActivity" android:theme="@android:style/Theme.Translucent"/>
+        <provider android:authorities="com.bulksender.mod.pro.mobileadsinitprovider" android:exported="false" android:initOrder="100" android:name="com.google.android.gms.ads.MobileAdsInitProvider"/>
+        <service android:enabled="true" android:exported="false" android:name="com.google.android.gms.ads.AdService"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" android:exported="false" android:name="com.google.android.gms.ads.OutOfContextTestingActivity"/>
+        <activity android:excludeFromRecents="true" android:exported="false" android:launchMode="singleTask" android:name="com.google.android.gms.ads.NotificationHandlerActivity" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <property android:name="android.adservices.AD_SERVICES_CONFIG" android:resource="@xml/gma_ad_services_config"/>
+        <receiver android:enabled="true" android:exported="false" android:name="com.google.android.gms.measurement.AppMeasurementReceiver"/>
+        <service android:enabled="true" android:exported="false" android:name="com.google.android.gms.measurement.AppMeasurementService"/>
+        <service android:enabled="true" android:exported="false" android:name="com.google.android.gms.measurement.AppMeasurementJobService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <activity android:exported="false" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <provider android:authorities="com.bulksender.mod.pro.firebaseinitprovider" android:directBootAware="true" android:exported="false" android:initOrder="100" android:name="com.google.firebase.provider.FirebaseInitProvider"/>
+        <provider android:authorities="com.bulksender.mod.pro.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
+            <meta-data android:name="androidx.work.WorkManagerInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup"/>
+        </provider>
+        <service android:directBootAware="false" android:enabled="@bool/enable_system_alarm_service_default" android:exported="false" android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"/>
+        <service android:directBootAware="false" android:enabled="@bool/enable_system_job_service_default" android:exported="true" android:name="androidx.work.impl.background.systemjob.SystemJobService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <service android:directBootAware="false" android:enabled="@bool/enable_system_foreground_service_default" android:exported="false" android:name="androidx.work.impl.foreground.SystemForegroundService"/>
+        <receiver android:directBootAware="false" android:enabled="true" android:exported="false" android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"/>
+        <receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_OKAY"/>
+                <action android:name="android.intent.action.BATTERY_LOW"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy">
+            <intent-filter>
+                <action android:name="android.intent.action.DEVICE_STORAGE_LOW"/>
+                <action android:name="android.intent.action.DEVICE_STORAGE_OK"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:directBootAware="false" android:enabled="@bool/enable_system_alarm_service_default" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver">
+            <intent-filter>
+                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:directBootAware="false" android:enabled="true" android:exported="true" android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver" android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS"/>
+            </intent-filter>
+        </receiver>
+        <uses-library android:name="android.ext.adservices" android:required="false"/>
+        <service android:directBootAware="true" android:exported="false" android:name="androidx.room.MultiInstanceInvalidationService"/>
+        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
+        <service android:exported="false" android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery">
+            <meta-data android:name="backend:com.google.android.datatransport.cct.CctBackendFactory" android:value="cct"/>
+        </service>
+        <receiver android:directBootAware="false" android:enabled="true" android:exported="true" android:name="androidx.profileinstaller.ProfileInstallReceiver" android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+            </intent-filter>
+        </receiver>
+        <service android:exported="false" android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <receiver android:exported="false" android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"/>
+        <activity android:exported="false" android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity" android:stateNotNeeded="true" android:theme="@style/Theme.PlayCore.Transparent"/>
+        <meta-data android:name="com.android.stamp.source" android:value="https://play.google.com/store"/>
+        <meta-data android:name="com.android.stamp.type" android:value="STAMP_TYPE_DISTRIBUTION_APK"/>
+        <meta-data android:name="com.android.vending.splits" android:resource="@xml/splits0"/>
+        <meta-data android:name="com.android.vending.derived.apk.id" android:value="2"/>
+        <meta-data android:name="com.android.dynamic.apk.fused.modules" android:value="base"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.mod.TermuxConnectActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="uiMode" android:exported="false" android:name="bulksenderwa.marketingviawa.wabulksender.mod.ModSettingsActivity" android:screenOrientation="portrait"/>
+    </application>
+</manifest>

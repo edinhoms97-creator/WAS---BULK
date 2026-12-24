@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WAS Bulk Mod: paleta escura (valores noturnos). Mantem o verde dos botoes. -->
+<resources>
+    <color name="white">#ff161616</color>
+    <color name="black">#ffffffff</color>
+    <color name="titleTextColor">#fff0f0f0</color>
+    <color name="subTextColor">#ffa8a8a8</color>
+    <color name="dividerColor">#ff262626</color>
+    <color name="cardBorderColor">#ff3a3a3a</color>
+    <color name="popupsubtext">#ffb5b5b5</color>
+    <color name="cancelTextColor">#ffb5b5b5</color>
+    <color name="statusBarColor">#ff000000</color>
+    <color name="colorPrimary">#ff212121</color>
+    <color name="recent_card_border">#ff3a3a3a</color>
+    <color name="note_color">#ffb5b5b5</color>
+    <color name="unSelectPrem">#ff3a3a3a</color>
+    <color name="selectedPrem">#ff32ae89</color>
+    <color name="modLogBg">#ff2a2a2a</color>
+</resources>
