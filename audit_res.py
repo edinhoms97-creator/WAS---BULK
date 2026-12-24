@@ -100,15 +100,18 @@ for rot, dd in [("ORIGINAL", d_orig), ("FINAL", d_final)]:
 
 print()
 print("-" * 76)
-print(" IDs HARDCODED NO ModNotify vs resources.arsc COMPILADO")
+print(" IDs HARDCODED NO ModNotify/ModNativeUi vs resources.arsc COMPILADO")
 print("-" * 76)
 pub = open(d_final + "/res/values/public.xml", encoding="utf-8").read()
 porid = {int(m.group(3), 16): (m.group(1), m.group(2))
          for m in re.finditer(r'<public type="(\w+)" name="([^"]+)" id="(0x[0-9a-f]+)"', pub)}
-script = "./decoded/smali/bulksenderwa/marketingviawa/wabulksender/mod/ModNotify.smali"
-hard = sorted({int(x, 16) for x in re.findall(r'const [vp]\d+, (0x7f[0-9a-f]{6})', open(script).read())})
+scripts = ["./decoded/smali/bulksenderwa/marketingviawa/wabulksender/mod/ModNotify.smali",
+           "./decoded/smali/bulksenderwa/marketingviawa/wabulksender/mod/ModNativeUi.smali"]
+hard = sorted({int(x, 16) for s in scripts
+               for x in re.findall(r'const [vp]\d+, (0x7f[0-9a-f]{6})', open(s).read())})
 alvos = {"notification_light_view", "notification_dark_view", "progress", "stage",
-         "pause", "resume", "stop", "ic_whatsapp_notification_icon"}
+         "pause", "resume", "stop", "ic_whatsapp_notification_icon",
+         "btn_was_bulk"}
 ok_ids = True
 for h in hard:
     v = porid.get(h)

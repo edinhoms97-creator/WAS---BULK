@@ -49,6 +49,33 @@ for s in [b"ModMenu", b"was_mod_fab", b"com.bulksender.mod.pro",
           b"Lbulksenderwa/marketingviawa/wabulksender/mod/ModMenu;"]:
     chk(s not in blob, f"ausente no dex: {s.decode(errors='replace')}")
 
+# 1b) metodos que NAO EXISTEM na framework Android (regression checks:
+#     o getTag(Object) quebrou o onCreate num teste em aparelho real)
+print("\n-- 1b) assinaturas de metodo inexistentes na framework --")
+proibidos_smali = [
+    ("View.getTag(Ljava/lang/Object;) — NAO existe (use getTag()/getTag(int))",
+     b"View;->getTag(Ljava/lang/Object;)"),
+    ("View.getTag(Ljava/lang/String;) — NAO existe", b"View;->getTag(Ljava/lang/String;)"),
+]
+arq_bad = []
+for root, _, files in os.walk(DEC):
+    for f in files:
+        if f.endswith(".smali"):
+            # ignora linhas de comentario (a propria auditoria documenta o bug)
+            linhas = open(os.path.join(root, f), encoding="utf-8",
+                          errors="replace").read().splitlines()
+            data = "\n".join(l for l in linhas
+                             if not l.lstrip().startswith("#"))
+            for desc, pat in proibidos_smali:
+                if pat.decode() in data:
+                    arq_bad.append(f"{f}: {desc}")
+# Obs.: a checagem e no smali FONTE de proposito: no dex, um metodo e um
+# conjunto de indices separados (classe/nome/proto no string pool) — o padrao
+# "Classe;->metodo(...)" nunca existe como bytes la, entao grepar o dex seria
+# uma checagem vazia. O smali fonte e exatamente o que o apktool compila.
+chk(not arq_bad, "nenhum invoke de metodo inexistente no smali fonte",
+    "; ".join(arq_bad))
+
 # 2) classes do mod presentes
 print("\n-- 2) classes do mod presentes no dex --")
 esperadas = ["ModNativeUi", "ModNativeUi$1", "ModPrefs", "ModValidate", "ModCampaign",
@@ -68,7 +95,6 @@ print("\n-- 3) hooks nativos no dex final --")
 hooks = [
     ("classe ModNativeUi (botao nativo) no dex", b"Lbulksenderwa/marketingviawa/wabulksender/mod/ModNativeUi;"),
     ("metodo wire (abre ajustes do mod)", b"wire"),
-    ("tag de idempotencia do botao nativo", b"was_bulk_btn_wired"),
     ("metodo ensureNotificationPermission", b"ensureNotificationPermission"),
     ("metodo applyDarkMode", b"applyDarkMode"),
     ("classe ModCampaign (validacao da fila)", b"Lbulksenderwa/marketingviawa/wabulksender/mod/ModCampaign;"),
@@ -80,6 +106,8 @@ hooks = [
     ("classe ModSend + fallback Termux", b"Lbulksenderwa/marketingviawa/wabulksender/mod/ModSend;"),
     ("metodo tryTermuxText (fallback local)", b"tryTermuxText"),
     ("worker Termux: rota /health embutida", b"127.0.0.1:3000"),
+    ("const do id do botao nativo (0x7f0a05e4) compilado no dex",
+     b"\xe4\x05\x0a\x7f"),
 ]
 for desc, s in hooks:
     chk(s in blob, desc)

@@ -35,7 +35,7 @@ Trocar o `package name` cria um **app completamente independente**:
 | | bytes | SHA-256 |
 |---|---|---|
 | **Original** (`dropbox/…wabulksender-105.apk`) | 71.040.593 | `d8af6ff472ece70a8796888038c5d251ab9184aefc31579f7dd8d78e8b3d4fdd` |
-| **Final** (`build/WAS-Bulk-Pro-v88.05.apk`) | 71.201.510 | `3bc58a951a6bf93db477348f62268503c3d39689ea94b368ef7ef352c6aeeaf7` |
+| **Final** (`build/WAS-Bulk-Pro-v88.05.apk`) | 71.201.510 | `18928b85dfc89ccdca813b11982fb8abe5f2e6d00f09ea980da9ccd9f2ce2eb6` |
 
 O SHA-256 **não é igual** (exigência de não reaproveitar build inalterado) e
 múltiplas classes/layouts/resources foram modificados (lista abaixo).

@@ -34,9 +34,14 @@
     return-void
 .end method
 
-# Liga o botao nativo R.id.btn_was_bulk (injetado no layout XML da activity)
-# a tela de ajustes do mod. Idempotente e null-safe: se o botao nao existir
-# nesta activity, simplesmente nao faz nada (nunca crasha a splash/onCreate).
+# Liga o botao nativo R.id.btn_was_bulk (declarado no layout XML da activity)
+# a tela de ajustes do mod. Null-safe: se o botao nao existir nesta activity,
+# nao faz nada (nunca crasha o onCreate).
+#
+# NOTA: setOnClickListener e naturalmente idempotente (um novo listener
+# substitui o anterior), entao NAO ha tag aqui. (Versao anterior usava
+# View.getTag(Ljava/lang/Object;) — metodo que NAO existe na framework —
+# e causava NoSuchMethodError no onCreate.)
 .method public static wire(Landroid/app/Activity;)V
     .locals 3
     .param p0    # activity
@@ -47,16 +52,9 @@
     invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
     move-result-object v1
     if-eqz v1, :done
-    const-string v2, "was_bulk_btn_wired"
-    invoke-virtual {v1, v2}, Landroid/view/View;->getTag(Ljava/lang/Object;)Ljava/lang/Object;
-    move-result-object v2
-    if-eqz v2, :already
-    const-string v2, "was_bulk_btn_wired"
-    invoke-virtual {v1, v2}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
     new-instance v2, Lbulksenderwa/marketingviawa/wabulksender/mod/ModNativeUi$1;
     invoke-direct {v2, p0}, Lbulksenderwa/marketingviawa/wabulksender/mod/ModNativeUi$1;-><init>(Landroid/app/Activity;)V
     invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-    :already
     :done
     return-void
 .end method
