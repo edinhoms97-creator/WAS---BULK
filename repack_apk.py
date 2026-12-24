@@ -272,16 +272,20 @@ def rsa_sign_pkcs1v15_sha256(data, key_pem, workdir):
     return open(sf, "rb").read()
 
 
-def build_v2_block(apk_bytes, cd_off, cd_size, cert_der, pubkey_der, key_pem, workdir):
-    # 1. content digest
+def build_v2_block(apk_bytes, cd_off, cd_size, cert_der, pubkey_der, key_pem, workdir, pad=0):
+    # O APK Signing Block deve ficar alinhado (o original usa fronteira de 4096).
+    # O padding entra ANTES do bloco e, portanto, faz parte da "parte 1" do
+    # content digest (que vai do byte 0 ate o inicio do bloco) — por isso o
+    # digest e calculado ja considerando o padding.
     i = apk_bytes.rfind(b"PK\x05\x06")
     (_, _, _, ntot, cds, cdo, clen) = struct.unpack("<HHHHIIH", apk_bytes[i + 4:i + 22])
     eocd = bytearray(apk_bytes[i:i + 22 + clen])
-    # o campo cdoffset do EOCD usado no digest aponta para o inicio do signing block,
-    # que neste momento e exatamente onde o CD comeca (bloco ainda nao inserido)
-    eocd_dig = bytes(eocd[:16]) + u32(cd_off) + bytes(eocd[20:])
+    blkstart = cd_off + pad
+    # o campo cdoffset do EOCD usado no digest aponta para o inicio do signing block
+    eocd_dig = bytes(eocd[:16]) + u32(blkstart) + bytes(eocd[20:])
+    parte1 = apk_bytes[0:cd_off] + b"\x00" * pad
     content_digest = chunked_digest([
-        apk_bytes[0:cd_off],
+        parte1,
         apk_bytes[cd_off:cd_off + cd_size],
         eocd_dig,
     ])
@@ -313,14 +317,16 @@ def build_v2_block(apk_bytes, cd_off, cd_size, cert_der, pubkey_der, key_pem, wo
     return block
 
 
-def insert_signing_block(apk_path, out_path, block):
+def insert_signing_block(apk_path, out_path, block, pad=0):
     d = open(apk_path, "rb").read()
     i = d.rfind(b"PK\x05\x06")
     (_, _, _, ntot, cdsize, cdoff, clen) = struct.unpack("<HHHHIIH", d[i + 4:i + 22])
-    novo_cdoff = cdoff + len(block)
+    # o bloco (precedido do padding) entra entre a ultima entrada e o CD;
+    # o EOCD continua apontando para o CD, agora deslocado
+    novo_cdoff = cdoff + pad + len(block)
     eocd = bytearray(d[i:i + 22 + clen])
-    eocd[16:20] = u32(novo_cdoff)      # EOCD passa a apontar para o CD deslocado
-    final = d[0:cdoff] + block + d[cdoff:i] + bytes(eocd)
+    eocd[16:20] = u32(novo_cdoff)
+    final = d[0:cdoff] + b"\x00" * pad + block + d[cdoff:i] + bytes(eocd)
     open(out_path, "wb").write(final)
 
 
@@ -396,10 +402,18 @@ def main():
     pubkey_der = subprocess.run(["openssl", "rsa", "-in", key_pem, "-pubout", "-outform", "DER"],
                                 capture_output=True, check=True).stdout
     apk_bytes = open(tmp_zip, "rb").read()
-    block = build_v2_block(apk_bytes, cd_off, cd_size, cert_der, pubkey_der, key_pem, workdir)
+    # alinhar o inicio do bloco de assinatura em fronteira de 4096, como faz
+    # o APK original (isso tambem garante o alinhamento de 4 bytes)
+    ALVO = 4096
+    pad = (-cd_off) % ALVO
+    if pad and pad < 4:
+        pad += ALVO          # padding minusculo nao compensa; vai para a proxima pagina
+    print(f"      padding de alinhamento antes do bloco: {pad} bytes"
+          f" (blkstart {cd_off} -> {cd_off + pad}, mod {ALVO} = {(cd_off + pad) % ALVO})")
+    block = build_v2_block(apk_bytes, cd_off, cd_size, cert_der, pubkey_der, key_pem, workdir, pad)
     print(f"      bloco v2: {len(block)} bytes")
 
-    insert_signing_block(tmp_zip, dst, block)
+    insert_signing_block(tmp_zip, dst, block, pad)
     print(f"[6/6] -> {dst}  ({os.path.getsize(dst)} bytes)")
     return 0
 

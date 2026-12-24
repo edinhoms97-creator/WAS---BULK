@@ -146,16 +146,21 @@
 # ---- Configuracoes do mod ----
 
 .method public static isDarkMode(Landroid/content/Context;)Z
-    .locals 2
+    .locals 1
     .param p0    # Landroid/content/Context;
         .annotation build Lorg/jetbrains/annotations/NotNull;
         .end annotation
     .end param
-    const-string v0, "mod_dark_mode"
-    const/4 v1, 0x0
-    invoke-static {p0, v0, v1}, Lbulksenderwa/marketingviawa/wabulksender/mod/ModPrefs;->getBoolean(Landroid/content/Context;Ljava/lang/String;Z)Z
-    move-result p0
-    return p0
+
+    # WAS Bulk Mod: MODO ESCURO DESATIVADO nesta versao.
+    # O requisito de tema escuro exigia trocar o parent de Theme.WhatsAppBulkSender
+    # para DayNight, o que ativava values-night/ e foi a causa do travamento na
+    # splash. O tema voltou a ser Theme.MaterialComponents.Light.NoActionBar,
+    # igual ao APK original. Enquanto isso for verdade, este metodo DEVE
+    # retornar false: forcar night mode com um tema Light fixo e uma combinacao
+    # nao testada e nao vale o risco. Reimplementar com calma, depois.
+    const/4 v0, 0x0
+    return v0
 .end method
 
 .method public static setDarkMode(Landroid/content/Context;Z)V
