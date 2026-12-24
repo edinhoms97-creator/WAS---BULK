@@ -56,3 +56,6 @@ decoded/smali/bulksenderwa/marketingviawa/wabulksender/services/*
 !decoded/assets/
 decoded/assets/*
 !decoded/assets/termux_setup.txt
+
+# APKs gerados na raiz (binarios de ~70 MB) - baixar pelo link do Dropbox
+/*.apk
