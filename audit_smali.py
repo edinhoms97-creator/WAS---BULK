@@ -56,6 +56,10 @@ proibidos_smali = [
     ("View.getTag(Ljava/lang/Object;) — NAO existe (use getTag()/getTag(int))",
      b"View;->getTag(Ljava/lang/Object;)"),
     ("View.getTag(Ljava/lang/String;) — NAO existe", b"View;->getTag(Ljava/lang/String;)"),
+    ("String.getBytes()Ljava/lang/String; — NAO existe (retorna [B)",
+     b"Ljava/lang/String;->getBytes()Ljava/lang/String;"),
+    ("pacote errado Lbulksenderwa/marketingvia/ (typo — classe inexistente)",
+     b"Lbulksenderwa/marketingvia/"),
 ]
 arq_bad = []
 for root, _, files in os.walk(DEC):
@@ -75,6 +79,19 @@ for root, _, files in os.walk(DEC):
 # uma checagem vazia. O smali fonte e exatamente o que o apktool compila.
 chk(not arq_bad, "nenhum invoke de metodo inexistente no smali fonte",
     "; ".join(arq_bad))
+
+# 1c) gate PRO deve estar liberado: isPremiumEnable() sempre true
+print("\n-- 1c) gate PRO liberado (isPremiumEnable sempre true) --")
+_spc_path = os.path.join(DEC, "smali/com/google/SharedPreferenceClass.smali")
+_spc = open(_spc_path, encoding="utf-8", errors="replace").read()
+_m = re.search(r"\.method public final isPremiumEnable\(\)Z.*?\.end method",
+               _spc, re.S)
+_corpo = _m.group(0) if _m else ""
+chk(bool(_m), "metodo isPremiumEnable encontrado")
+chk("getBoolean" not in _corpo,
+    "isPremiumEnable nao le preferencia (funcoes PRO 100% habilitadas)")
+chk("const/4 v0, 0x1" in _corpo and "return v0" in _corpo,
+    "isPremiumEnable retorna constante true")
 
 # 2) classes do mod presentes
 print("\n-- 2) classes do mod presentes no dex --")

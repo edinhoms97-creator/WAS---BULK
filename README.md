@@ -35,7 +35,7 @@ Trocar o `package name` cria um **app completamente independente**:
 | | bytes | SHA-256 |
 |---|---|---|
 | **Original** (`dropbox/…wabulksender-105.apk`) | 71.040.593 | `d8af6ff472ece70a8796888038c5d251ab9184aefc31579f7dd8d78e8b3d4fdd` |
-| **Final** (`build/WAS-Bulk-Pro-v88.05.apk`) | 71.201.510 | `18928b85dfc89ccdca813b11982fb8abe5f2e6d00f09ea980da9ccd9f2ce2eb6` |
+| **Final** (`build/WAS-Bulk-Pro-v88.05.apk`) | 71.201.510 | `dc171d0f2f96b1f83038dec01be4857ce374ab8e88f7943da53dc31c3e43e74d` |
 
 O SHA-256 **não é igual** (exigência de não reaproveitar build inalterado) e
 múltiplas classes/layouts/resources foram modificados (lista abaixo).
@@ -75,6 +75,10 @@ python3 diff_apk.py     # diff de entradas
 
 Destaques das auditorias:
 
+* **73 PASS / 0 falhas** no `audit_smali.py`, incluindo as regression checks
+  novas: assinaturas de método inexistentes (`getTag(Object)`,
+  `getBytes()Ljava/lang/String;`), typo de pacote `marketingvia/` e o gate PRO
+  (`isPremiumEnable` sem `getBoolean`, retorna constante `true`);
 * **ausente no dex**: `ModMenu`, `was_mod_fab`, `com.bulksender.mod.pro`;
 * `classes2.dex` (packer `np/protect`) **byte-identico** ao original
   (`ef6102e6…`); mesmos 4 dexes do original;
@@ -94,6 +98,22 @@ Tudo vive em `decoded/smali/bulksenderwa/marketingviawa/wabulksender/mod/`
 layout XML** (`@+id/btn_was_bulk` em `activity_main.xml` e `activity_setting.xml`),
 ligado por `ModNativeUi.wire()` no `onCreate` — nenhuma `WindowManager`, nenhum
 overlay, nenhuma view flutuante.
+
+**Revisão v3 (2026-12-24)** — funções PRO liberadas + correções de estabilidade
+após teste em aparelho real:
+
+* **PRO 100%**: `SharedPreferenceClass.isPremiumEnable()` agora retorna sempre
+  `true` — os 85 gates do app (campanhas, backup, templates, chat report,
+  seleção de contatos etc.) passam sem diálogo de compra;
+* fix `NoSuchMethodError: String.getBytes()Ljava/lang/String;` (assinatura
+  inexistente) no client Termux — crash ao testar a conexão;
+* fix do pacote errado `marketingvia/` no hook de checkpoint de imagem
+  (`ModHooks`) — crash durante o envio;
+* fix do `ModLog.readLog` com lógica invertida (arquivo existente mostrava
+  "(log vazio)");
+* `ModSettingsActivity.onCreate` ganhou zero-check no `getIdentifier` do layout
+  (toast + `finish()` em vez de `inflate(0)`), espelhando o padrão já usado no
+  `TermuxConnectActivity`.
 
 ### 1. Clone paralelo
 * `package` → `com.bulksender.was.pro`; as 5 `authorities` (FileProvider,

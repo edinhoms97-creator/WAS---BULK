@@ -175,7 +175,7 @@
     const/4 v0, 0x0
     invoke-static {p0, p1}, Lbulksenderwa/marketingviawa/wabulksender/mod/ModPrefs;->cpSetTotal(Landroid/content/Context;I)V
     invoke-static {p0, v0}, Lbulksenderwa/marketingviawa/wabulksender/mod/ModPrefs;->cpSetIndex(Landroid/content/Context;I)V
-    invoke-static {p0, v0}, Lbulksenderwa/marketingvia/wabulksender/mod/ModPrefs;->cpSetImageSent(Landroid/content/Context;Z)V
+    invoke-static {p0, v0}, Lbulksenderwa/marketingviawa/wabulksender/mod/ModPrefs;->cpSetImageSent(Landroid/content/Context;Z)V
     invoke-static {p0, v0}, Lbulksenderwa/marketingviawa/wabulksender/mod/ModPrefs;->cpSetTextSent(Landroid/content/Context;Z)V
     invoke-static {p0, v0}, Lbulksenderwa/marketingviawa/wabulksender/mod/ModPrefs;->setPaused(Landroid/content/Context;Z)V
     sput-boolean v0, Lbulksenderwa/marketingviawa/wabulksender/services/MsgSendService;->modSkipImage:Z

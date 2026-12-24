@@ -77,7 +77,7 @@
     invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
     invoke-virtual {v0}, Ljava/io/File;->exists()Z
     move-result v1
-    if-eqz v1, :cond_exists
+    if-nez v1, :cond_exists
     const-string v0, "(log vazio)"
     return-object v0
     :cond_exists

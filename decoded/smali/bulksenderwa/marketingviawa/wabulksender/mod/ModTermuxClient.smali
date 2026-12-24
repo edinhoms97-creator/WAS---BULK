@@ -93,7 +93,8 @@
     invoke-virtual {v1, v0, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getOutputStream()Ljava/io/OutputStream;
     move-result-object v0
-    invoke-virtual {p2}, Ljava/lang/String;->getBytes()Ljava/lang/String;
+    const-string v2, "UTF-8"
+    invoke-virtual {p2, v2}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
     move-result-object v2
     invoke-virtual {v0, v2}, Ljava/io/OutputStream;->write([B)V
     invoke-virtual {v0}, Ljava/io/OutputStream;->close()V

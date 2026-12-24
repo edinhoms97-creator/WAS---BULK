@@ -211,6 +211,12 @@
     move-result-object p1
     invoke-virtual {p1, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
     move-result v1
+    if-nez v1, :have_layout
+    const-string v1, "Layout activity_mod_settings nao encontrado."
+    invoke-static {p0, v1}, Lbulksenderwa/marketingviawa/wabulksender/mod/ModUi;->toast(Landroid/content/Context;Ljava/lang/String;)V
+    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+    return-void
+    :have_layout
     const/4 v2, 0x0
     invoke-virtual {v0, v1, v2}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
     move-result-object v0
