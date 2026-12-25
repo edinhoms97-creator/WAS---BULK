@@ -1,0 +1,112 @@
+name: UI smoke - Bulk Messages (com.bulksender.was.pro)
+
+# Prova de execução (bloqueio de entrega). Abre o app num emulador Android,
+# clica no botão nativo R.id.btn_was_bulk e FALHA o job se:
+#   - aparecer "Something went wrong" / "Algo deu errado" / "Please restart app"
+#   - o processo morrer ou houver "FATAL EXCEPTION" no logcat do pacote.
+# Anexa screenshot, dump de UI e logcat como artefatos.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "URL direta (dl=1) do APK a testar"
+        required: true
+        default: "https://www.dropbox.com/scl/fi/tv0uu09l5vi2q11bkkzzl/WAS-Bulk-Pro-v88.05.apk?rlkey=fnkl8ut9q2x6bfdhowhgd37yq&dl=1"
+      expected_sha256:
+        description: "SHA-256 esperado do APK (vazio = não verifica)"
+        required: false
+        default: ""
+  pull_request:
+    paths:
+      - ".github/workflows/ui-smoke-bulk-messages.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PKG: com.bulksender.was.pro
+      APK_URL: ${{ inputs.apk_url || 'https://www.dropbox.com/scl/fi/tv0uu09l5vi2q11bkkzzl/WAS-Bulk-Pro-v88.05.apk?rlkey=fnkl8ut9q2x6bfdhowhgd37yq&dl=1' }}
+      EXPECTED_SHA: ${{ inputs.expected_sha256 || '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Habilitar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: Baixar APK e registrar SHA-256
+        run: |
+          curl -fL --retry 3 -o under_test.apk "$APK_URL"
+          SHA=$(sha256sum under_test.apk | cut -d' ' -f1)
+          SIZE=$(stat -c %s under_test.apk)
+          echo "SHA256=$SHA SIZE=$SIZE"
+          if [ -n "$EXPECTED_SHA" ] && [ "$SHA" != "$EXPECTED_SHA" ]; then
+            echo "::error::SHA-256 diverge do esperado ($EXPECTED_SHA)"; exit 1
+          fi
+          mkdir -p artifacts && echo "$SHA $SIZE" > artifacts/apk_sha256.txt
+
+      - name: Instalar APK e rodar smoke no emulador
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            set -u
+            adb wait-for-device
+            adb shell input keyevent 82 || true
+            adb install -r under_test.apk
+            adb logcat -c
+            adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>/dev/null || true
+            adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
+            sleep 12
+
+            FAIL=0
+            dump_ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml artifacts/ui_$1.xml >/dev/null 2>&1 || true; }
+            has_error() { grep -qiE "Something went wrong|Algo deu errado|Please restart app|Reinicie o aplicativo" artifacts/ui_$1.xml 2>/dev/null; }
+
+            # Localiza o botão nativo btn_was_bulk pelo resource-id e toca no centro
+            TAPPED=0
+            for i in 1 2 3 4 5 6; do
+              dump_ui home$i
+              BOUNDS=$(python3 .github/scripts/find_btn_bounds.py artifacts/ui_home$i.xml)
+              if [ -n "$BOUNDS" ]; then
+                adb shell input tap $BOUNDS; TAPPED=1; sleep 6; break
+              fi
+              adb shell input keyevent 4 2>/dev/null || true
+              sleep 3
+            done
+
+            dump_ui after_click
+            adb exec-out screencap -p > artifacts/screen_after_click.png || true
+            adb logcat -d > artifacts/logcat.txt || true
+
+            if [ "$TAPPED" -ne 1 ]; then
+              echo "::error::btn_was_bulk não encontrado na tela inicial (smoke inválido)"; FAIL=1
+            fi
+            if has_error after_click; then
+              echo "::error::Tela de erro 'Something went wrong' exibida ao abrir Bulk Messages"; FAIL=1
+            fi
+            if grep -q "FATAL EXCEPTION" artifacts/logcat.txt && grep -A3 "FATAL EXCEPTION" artifacts/logcat.txt | grep -q "$PKG"; then
+              echo "::error::FATAL EXCEPTION do pacote no logcat"; FAIL=1
+            fi
+            if ! adb shell pidof $PKG >/dev/null 2>&1; then
+              echo "::error::Processo $PKG morreu após o clique"; FAIL=1
+            fi
+            exit $FAIL
+
+      - name: Publicar evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-smoke-evidence
+          path: artifacts/
+          if-no-files-found: warn
