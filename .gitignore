@@ -1,0 +1,69 @@
+# ---------------------------------------------------------------------------
+# Artefatos grandes / binarios: ficam fora do Git (ver README.md)
+# ---------------------------------------------------------------------------
+tools/
+build/
+dropbox/
+.ref/
+
+# Projeto apktool completo e pesado (~373 MB): versionamos apenas o que o
+# clone realmente criou ou alterou (ver as excecoes abaixo).
+decoded/*
+!decoded/AndroidManifest.xml
+!decoded/apktool.yml
+
+# --- recursos alterados/adicionados pelo clone ---
+!decoded/res/
+decoded/res/*
+!decoded/res/layout/
+decoded/res/layout/*
+!decoded/res/layout/activity_main.xml
+!decoded/res/layout/activity_setting.xml
+!decoded/res/layout/activity_mod_settings.xml
+!decoded/res/layout/activity_termux_connect.xml
+!decoded/res/layout/notification_dark_view.xml
+!decoded/res/layout/notification_light_view.xml
+!decoded/res/values/
+decoded/res/values/*
+!decoded/res/values/colors.xml
+!decoded/res/values/ids.xml
+!decoded/res/values/strings.xml
+!decoded/res/values/public.xml
+!decoded/res/values-hdpi/
+decoded/res/values-hdpi/*
+!decoded/res/values-hdpi/styles.xml
+# dynamic-colors Android 12+: mantidos e convertidos por fix_res_build.py
+!decoded/res/values-v31/
+!decoded/res/values-v34/
+!decoded/res/color-v31/
+
+# --- assets ---
+!decoded/assets/
+decoded/assets/*
+!decoded/assets/termux_setup.txt
+
+# --- smali: classes do mod + arquivos do app que receberam hook ---
+!decoded/smali/
+decoded/smali/*
+!decoded/smali/bulksenderwa/
+decoded/smali/bulksenderwa/*
+!decoded/smali/bulksenderwa/marketingviawa/
+decoded/smali/bulksenderwa/marketingviawa/*
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/
+decoded/smali/bulksenderwa/marketingviawa/wabulksender/*
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/mod/
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/application/
+decoded/smali/bulksenderwa/marketingviawa/wabulksender/application/*
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/application/BaseApplication.smali
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/activities/
+decoded/smali/bulksenderwa/marketingviawa/wabulksender/activities/*
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/activities/MainActivity.smali
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/activities/SettingActivity.smali
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/activities/SendMessageScreen.smali
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/services/
+decoded/smali/bulksenderwa/marketingviawa/wabulksender/services/*
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/services/MsgSendService.smali
+!decoded/smali/bulksenderwa/marketingviawa/wabulksender/services/DialogsViews.smali
+
+# APKs gerados na raiz (binarios de ~70 MB) - baixar pelo Dropbox
+/*.apk
